@@ -5,19 +5,17 @@ function getComputerChoice () {
     let computerChoice;
     let index = Math.floor(Math.random() * 3);
 
-    // Map index value to either of the given words
+    // Map index value to either of the given words 
     if (index === 0) {
         computerChoice = "rock";
-        return computerChoice;
     }
     else if (index === 1) {
         computerChoice = "paper";
-        return computerChoice;
     }
     else {
         computerChoice = "scissors";
-        return computerChoice;
     }
+    return computerChoice;
 }
 
 // Return either one of "rock" "paper" or "scissors" from the user
@@ -40,8 +38,6 @@ function playRound(humanChoice, computerChoice) {
     // Make humanChoice case insensitive
     humanChoice = humanChoice.toLowerCase()
 
-    const msg = document.createElement("p");
-
     // Check for a winner & return winner or draw
     if (humanChoice === computerChoice) {
         
@@ -56,7 +52,7 @@ function playRound(humanChoice, computerChoice) {
     }
 
     results.textContent = `score: You ${humanScore} | Computer ${computerScore}`;
-    results.textContent += `\nYou chose ${humanChoice}, Computer chose ${computerChoice}`;
+    results.textContent += ` ~~~ You chose ${humanChoice}, Computer chose ${computerChoice}`;
 
     if (humanScore === 5) {
         results.textContent = `You win!`;
